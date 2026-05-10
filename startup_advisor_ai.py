@@ -8,9 +8,9 @@ Original file is located at
 """
 
 # 1. Install Unsloth and specific dependencies for Google Colab
-!pip install "unsloth[colab-new] @ git+https://github.com/unslothai/unsloth.git"
-!pip install --no-deps packaging ninja einops xformers trl peft accelerate bitsandbytes
-!pip install datasets wandb
+# !pip install "unsloth[colab-new] @ git+https://github.com/unslothai/unsloth.git"
+# !pip install --no-deps packaging ninja einops xformers trl peft accelerate bitsandbytes
+# !pip install datasets wandb
 
 # 2. Imports and GPU Check
 from unsloth import FastLanguageModel
@@ -184,17 +184,21 @@ print(f"### ❌ Before Fine-Tuning (Raw Qwen2.5):\n```text\n{clean_before}\n```\
 print(f"### ✅ After Fine-Tuning (Startup Advisor AI):\n```text\n{clean_after}\n```")
 
 # 8. Push LoRA Adapters to Hugging Face
+import os
 from huggingface_hub import login
 
-
-write_token = "YOUR_HF_TOKEN_HERE"
+# Load token from environment variable — never hardcode secrets!
+# Set it in Colab with: import os; os.environ["HF_TOKEN"] = "hf_..."
+write_token = os.environ.get("HF_TOKEN")
+if not write_token:
+    raise ValueError("HF_TOKEN environment variable is not set. Please set it before running.")
 login(write_token)
 
 repo_name = "adamabuhamdan/startup-advisor-qwen2.5-7b-lora"
 
 print(f"Pushing model adapters to {repo_name}...")
-model.push_to_hub(repo_name, token=write_token)
-tokenizer.push_to_hub(repo_name, token=write_token)
+model.push_to_hub(repo_name)
+tokenizer.push_to_hub(repo_name)
 
 print(f"🎉 SUCCESS! Your model is live at: https://huggingface.co/{repo_name}")
 
