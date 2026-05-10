@@ -158,24 +158,24 @@ print("🧪 TESTING MODEL: AFTER FINE-TUNING")
 print("="*70)
 print(f"📌 Prompt: {test_prompt}\n")
 
-# توليد الإجابة الجديدة
+
 with torch.no_grad():
     response_after = generate_response(test_prompt)
 
-# --- دالة التنظيف الذكية لاستخراج جواب المستشار فقط ---
+
 def clean_text(text):
     if "assistant\n" in text:
         return text.split("assistant\n")[-1].strip()
     return text.strip()
 
-# تطبيق التنظيف على الإجابتين
+
 clean_before = clean_text(response_before)
 clean_after = clean_text(response_after)
 
 print(f"💡 Fine-tuned Advisor Response (Clean):\n\n{clean_after}")
 print("="*70)
 
-# طباعة المقارنة النظيفة والجاهزة للنسخ
+
 print("\n" + "="*50)
 print("📝 COPY THIS FOR YOUR README.MD")
 print("="*50)
@@ -205,7 +205,7 @@ print(f"🎉 SUCCESS! Your model is live at: https://huggingface.co/{repo_name}"
 import gradio as gr
 import torch
 
-# نفترض أن model و tokenizer موجودين في الذاكرة من الخطوات السابقة
+
 def generate_advice_colab(user_input, history):
     messages = [{"role": "system", "content": "You are an expert startup and business advisor. Provide concise, actionable advice grounded in proven frameworks and real-world examples from leading companies."}]
 
@@ -228,5 +228,5 @@ with gr.Blocks(theme=gr.themes.Soft(primary_hue="blue")) as demo:
     gr.Markdown("# 🚀 Startup Advisor AI (Fast Demo)")
     chatbot = gr.ChatInterface(fn=generate_advice_colab)
 
-# الرابط السحري سيظهر هنا!
+
 demo.launch(share=True)
